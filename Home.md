@@ -1,3 +1,8 @@
+<!-- Profile hits counter -->
+<div align="center">
+	<a href="https://hits.seeyoufarm.com"><img src="https://komarev.com/ghpvc/?username=PovertyAction&color=green&label=Profile+views"/></a>
+</div>
+
 # Overview
 
 `ipacheckscto` is a Stata Module designed to check your SurveyCTO XLS form for common programming errors and best practices and outputs a list of issues and recommendations on the Stata result window with an option to export to an excel file. The SurveyCTO server and the desktop application already have built-in form validation tools that check XLS forms for syntax errors in forms. `ipacheckscto` compliments these tools by running additional test for the following:
