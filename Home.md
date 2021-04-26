@@ -144,7 +144,7 @@ The form details section of the summary sheet shows basic information about the 
 
 **Form Definition Version:** This is the version number of the form, which you must increase each time you modify an existing form. If you started with a form template or with one of the sample forms, then this is determined by a formula and is therefore automatic: so may not necessarily match the version number on the server. 
 
-**Number of Languages: This is the number of languages in the XLS form. This number is determined by counting the number of label columns in the “survey” sheet of the XLS form. 
+**Number of Languages:** This is the number of languages in the XLS form. This number is determined by counting the number of label columns in the “survey” sheet of the XLS form. 
 
 **Default Language:** This is the name of the language associated with labels, images, and other content when no other language is specified. 
 Form Encrypted:** This indicates “Yes” if the form data is encrypted using the SurveyCTO encryption keys and “No” if otherwise. IPA requires that all SurveyCTO forms be encrypted. 
@@ -154,6 +154,10 @@ Form Encrypted:** This indicates “Yes” if the form data is encrypted using t
 **Submission URL:** This is the submission URL to use when submitting encrypted forms. The form will not accept form submissions if it is uploaded to a server that is different from what is indicated in the “submission_url” URL column of the “settings” sheet. The SurveyCTO server debug tool does not detect this discrepancy. However, enumerators may not be able to submit data from this form to our server and will continually get a prompt to re-enter the password whenever they try to submit the form. 
 
 <div align="center" name="url_error" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/submission_url_error.jpg?raw=true" height=400 style="background-color:transparent" ></div>
+
+This issue can be fixed by unchecking the “Respect submission_url if configured in forms” option which can be found in the admin settings. 
+
+<div align="center" name="url_error" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/submission_url_sol.jpg?raw=true" height=400 style="background-color:transparent" ></div>
 
 ### Check summary: 
 The check summary section of “summary” sheet indicate the results of each check. The results are color coded based on the following general rules:
@@ -186,6 +190,5 @@ Checks SurveyCTO XLS form for IPA recommended fields and shows the results in th
 
 <div align="center" name="chk1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/check 1.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div>
 
+
 </details>
-
-
