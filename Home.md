@@ -32,7 +32,7 @@ net install ipacheckscto, all replace from("https://raw.githubusercontent.com/Po
 
 ```help ipacheckscto```
 
-<div align="center" name="syntax" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/syntax.jpg" style="background-color:transparent" ></div>
+<div align="center" name="syntax" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/syntax.jpg" height=400 style="background-color:transparent" ></div>
 
 ##### using options
 ***
@@ -95,12 +95,90 @@ Get the dialog box by typing `db ipacheckscto` in the Stata command window:
 
 ### examples
 
+Check a SurveyCTO XLS form and display results in Stata results window. Include checks for other specify (-666), dontknow(-999) and refuse to answer (-888).
+
 <div align="center" name="db_ex1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ipacheckscto_dlg_px4.JPG" style="background-color:transparent" ></div>
 
 ***
+
+Check a SurveyCTO XLS form and export results to "C:/. 
 
 <div align="center" name="db_ex2" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ipacheckscto_dlg_px2.JPG" style="background-color:transparent" ></div>
 
 ***
 
+Check a SurveyCTO XLS form and export results to "C:/. Include checks for other specify (-666), dontknow(-999) and refuse to answer (-888).
+
 <div align="center" name="db_ex3" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ipacheckscto_dlg_px3.JPG" style="background-color:transparent" ></div>
+
+# Workflow
+
+While using `ipacheckscto` the programmer may need to run `ipacheckscto` multiple times on their instrument. The diagram below shows a suggested workflow for programming in SurveyCTO. 
+
+<div align="center" name="db_ex3" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/workflow.png?raw=true" height=400 style="background-color:transparent" ></div>
+
+1. Get the XLS version of SurveyCTO form: Most programmers already program their survey in excel and already have the XLS form. If the XLS form is on google sheets then you will need to download it in .xlsx format. You may also download an XLS form from the server if you used the online form editor.
+
+2. Upload your XLS form to a SurveyCTO server or run it through the **validate form** tool on SurveyCTO Desktop application to verify and correct any syntax issues. 
+> You can skip this step if you already downloaded your form from the server.
+3. Run `ipacheckscto` and review results carefully. Make any necessary adjustments to your form.  
+> Repeat steps 2 and 3 until you are satisfied with the status of your form. 
+4. Download the form onto the collect app for bench testing/piloting. 
+
+
+# Checks
+<details>
+<summary>Check 0. summary</summary>
+The summary results/sheet shows information about the XLS form as well as a summary of the results from the various checks. In the `output()` sheet, the sheet "summary" contains the result of this check. 
+
+<div align="center" name="chk0" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/summary_unencrypted.JPG?raw=true" height=400 style="background-color:transparent" ></div>
+
+### Form Details: 
+The form details section of the summary sheet shows basic information about the XLS form that was checked. This include:
+
+**Filename:** Actual filename of the XLS form that was checked
+**Form Title:** This is the title of your form. The form title is under the column “form_title” in the “settings” sheet of the XLS form. 
+**Form ID:** This is the unique ID that will identify the form. The form ID is under the column “form_id” in the “settings” sheet of the XLS form. 
+**Form Definition Version:** This is the version number of the form, which you must increase each time you modify an existing form. If you started with a form template or with one of the sample forms, then this is determined by a formula and is therefore automatic: so may not necessarily match the version number on the server. 
+**Number of Languages: This is the number of languages in the XLS form. This number is determined by counting the number of label columns in the “survey” sheet of the XLS form. 
+**Default Language:** This is the name of the language associated with labels, images, and other content when no other language is specified. 
+Form Encrypted:** This indicates “Yes” if the form data is encrypted using the SurveyCTO encryption keys and “No” if otherwise. IPA requires that all SurveyCTO forms be encrypted. 
+**Number of Publishable Fields:** This indicates the number of fields marked as publishable in the XLS form if the XLS form is encrypted. This is left blank if the XLS form is not encrypted. 
+**Submission URL:** This is the submission URL to use when submitting encrypted forms. The form will not accept form submissions if it is uploaded to a server that is different from what is indicated in the “submission_url” URL column of the “settings” sheet. The SurveyCTO server debug tool does not detect this discrepancy. However, enumerators may not be able to submit data from this form to our server and will continually get a prompt to re-enter the password whenever they try to submit the form. 
+
+<div align="center" name="url_error" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/submission_url_error.jpg?raw=true" height=400 style="background-color:transparent" ></div>
+
+### Check summary: 
+The check summary section of “summary” sheet indicate the results of each check. The results are color coded based on the following general rules:
+
+* issues identified [![#FFB6C1](https://via.placeholder.com/15/FFB6C1/000000?text=+)] – This indicates that the specified check was run, and a certain number of issues were identified in the XLS form. 
+* no issues identified [![#90EE90](https://via.placeholder.com/15/90EE90/000000?text=+)] – This indicates that the specified check was no issues were identified in the XLS form. 
+* check was skipped [![#FFFFE0](https://via.placeholder.com/15/FFFFE0/000000?text=+)] – This indicates that the specified check was skipped because it was not applicable to the XLS form. This only applies to checks 7, 8 and 9.  
+
+### list of checks
+
+|check	|description|
+|---	|---	|
+|1. recommended fields|Display status of recommended/meta-data fields in XLS form|
+|2. field names|Flag issues in field names|
+|3. disabled, read only|Flag fields that are disabled or marked as read only|
+|4. field requirements|Flag fields with various requirement issues|
+|5. constraint|Flag fields with constraint issues|
+|6. other specify|Flag issues with other specify|
+|7. dont know, refuse|Flag field that do not allow for don't know and refuse to answer|
+|8. group names|Flag groups with mismatch in group names at begin & end|
+|9. repeat fields|Flag illegal use of repeat fields|
+|10. choices|Flag duplicates or missing values/labels in choices|
+
+
+
+</details>
+<details>
+<summary>Check 1. recommend fields</summary>
+Checks SurveyCTO XLS form for IPA recommended fields and shows the results in the “1. recommended fields” sheet. This sheet includes “required” and “recommended” sections. 
+
+<div align="center" name="chk1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/check 1.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div>
+
+</details>
+
+
