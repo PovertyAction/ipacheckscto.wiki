@@ -87,7 +87,20 @@ Check a SurveyCTO XLS form and display results on Stata window. Include checks f
 ipacheckscto using "C:\Users\Documents\Bontanga Baseline.xlsx", other(-666) dontknow(-999) refuse(-888) outfile("C:\Users\Documents\output\botanga_baseline_check.xlsx")
 ```
 
-# dialog box
+# Dialog box
 
 Get the dialog box by typing `db ipacheckscto` in the Stata command window:
 
+<div align="center" name="db_empty" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/db_ipacheckscto.JPG" style="background-color:transparent" ></div>
+
+### examples
+
+<div align="center" name="db_ex1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ipacheckscto_dlg_px4.JPG" style="background-color:transparent" ></div>
+
+***
+
+<div align="center" name="db_ex2" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ipacheckscto_dlg_px2.JPG" style="background-color:transparent" ></div>
+
+***
+
+<div align="center" name="db_ex3" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ipacheckscto_dlg_px3.JPG" style="background-color:transparent" ></div>
