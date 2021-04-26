@@ -137,13 +137,20 @@ The summary results/sheet shows information about the XLS form as well as a summ
 The form details section of the summary sheet shows basic information about the XLS form that was checked. This include:
 
 **Filename:** Actual filename of the XLS form that was checked
+
 **Form Title:** This is the title of your form. The form title is under the column “form_title” in the “settings” sheet of the XLS form. 
+
 **Form ID:** This is the unique ID that will identify the form. The form ID is under the column “form_id” in the “settings” sheet of the XLS form. 
+
 **Form Definition Version:** This is the version number of the form, which you must increase each time you modify an existing form. If you started with a form template or with one of the sample forms, then this is determined by a formula and is therefore automatic: so may not necessarily match the version number on the server. 
+
 **Number of Languages: This is the number of languages in the XLS form. This number is determined by counting the number of label columns in the “survey” sheet of the XLS form. 
+
 **Default Language:** This is the name of the language associated with labels, images, and other content when no other language is specified. 
 Form Encrypted:** This indicates “Yes” if the form data is encrypted using the SurveyCTO encryption keys and “No” if otherwise. IPA requires that all SurveyCTO forms be encrypted. 
+
 **Number of Publishable Fields:** This indicates the number of fields marked as publishable in the XLS form if the XLS form is encrypted. This is left blank if the XLS form is not encrypted. 
+
 **Submission URL:** This is the submission URL to use when submitting encrypted forms. The form will not accept form submissions if it is uploaded to a server that is different from what is indicated in the “submission_url” URL column of the “settings” sheet. The SurveyCTO server debug tool does not detect this discrepancy. However, enumerators may not be able to submit data from this form to our server and will continually get a prompt to re-enter the password whenever they try to submit the form. 
 
 <div align="center" name="url_error" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/submission_url_error.jpg?raw=true" height=400 style="background-color:transparent" ></div>
