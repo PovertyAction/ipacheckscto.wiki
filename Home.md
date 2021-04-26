@@ -1,7 +1,4 @@
-<!-- Profile hits counter -->
-<div align="center">
-	<a href="https://hits.seeyoufarm.com"><img src="https://komarev.com/ghpvc/?username=PovertyAction&color=green&label=Profile+views"/></a>
-</div>
+<div align="center" name="logo" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/IPA-Africa-CMYK.png" height="150" style="background-color:transparent" ></div>
 
 # Overview
 
@@ -26,10 +23,71 @@ ipacheckscto is collated and distributed as a Stata package through github. You 
 ```stata
 net install ipacheckscto, all replace from("https://raw.githubusercontent.com/PovertyAction/ipacheckscto/master/ado") 
 ```
-`ipacheckscto` package file include the following files:
+`ipacheckscto` package file includes the following files:
 * ipacheckscto.ado – Stata program file
 * ipacheckscto.sthlp – Stata helpfile 
 * ipacheckscto.dlg – Stata dialog file
 
 # Syntax
+
+```help ipacheckscto```
+
+<div align="center" name="syntax" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/syntax.jpg" style="background-color:transparent" ></div>
+
+##### using options
+***
+
+**`outfile(filename)`** Specifies the output path and filename for exporting results into excel. The filename must include the extension .xls or .xlsx. 
+
+> If `outfile()` is not specified, results will be displayed in the Stata result window only.
+
+**`other(integer)`** Specifies the integer value for `other specify` option. If this option is specified, ipacheckscto will flag select_one/select_multiple fields which 
+* use `other specify` option in their choice list but are missing a child `other specify` field;
+* have a child `other specify` field but appears after the child `other specify` field;
+* use the or_other syntax. for instance `select_one fruits or_other`
+ 
+> If `other()` option is not specified, `ipacheckscto` will only check for `or_other` syntax.
+
+**`dontknow(integer)`** Specifies the integer value for `don't know` option. If specified, `ipacheckscto` will flag; 
+* select_one/select_multiple fields which use choices list that does not include a `don't know` option;
+* integer/decimal/text fields that do not accept don't know values
+
+> If `dontknow()` option is not specified, `ipacheckscto` will skip the don't know entirely.
+
+**`refuse(integer)`** Specifies the integer value for `refuses to answer` option. If specified, `ipacheckscto` will flag; 
+
+* select_one/select_multiple fields which use choices list that does not include a `refuses to answer` option;
+* integer/decimal/text fields that do not accept `refuses to answer` values
+
+> If `refuse()` option is not specified, `ipacheckscto` will skip the refuse check entirely.
+ 
+# Example
+
+Check a SurveyCTO XLS form and display results on Stata window.
+
+```stata
+ipacheckscto using "C:\Users\Documents\Bontanga Baseline.xlsx“
+```
+
+Check a SurveyCTO XLS form and display results on Stata window. Include checks for other specify with the value of -666
+
+```stata
+ipacheckscto using "C:\Users\Documents\Bontanga Baseline.xlsx", other(-666)
+```
+
+Check a SurveyCTO XLS form and display results on Stata window. Include checks for other specify (-666), dontknow(-999) and refuse to answer (-888).
+
+```stata
+ipacheckscto using "C:\Users\Documents\Bontanga Baseline.xlsx", other(-666) dontknow(-999) refuse(-888)
+```
+
+Check a SurveyCTO XLS form and display results on Stata window. Include checks for other specify (-666), dontknow(-999) and refuse to answer (-888). Export results to excel file _"C:\Users\Documents\output\botanga_baseline_check.xlsx"_
+
+```stata
+ipacheckscto using "C:\Users\Documents\Bontanga Baseline.xlsx", other(-666) dontknow(-999) refuse(-888) outfile("C:\Users\Documents\output\botanga_baseline_check.xlsx")
+```
+
+# dialog box
+
+Get the dialog box by typing `db ipacheckscto` in the Stata command window:
 
