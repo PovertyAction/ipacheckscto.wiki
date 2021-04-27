@@ -127,7 +127,9 @@ While using `ipacheckscto` the programmer may need to run `ipacheckscto` multipl
 
 2. Upload your XLS form to a SurveyCTO server or run it through the **validate form** tool on SurveyCTO Desktop application to verify and correct any syntax issues. 
 > You can skip this step if you already downloaded your form from the server.
-3. Run `ipacheckscto` and review results carefully. Make any necessary adjustments to your form.  
+
+3. Run `ipacheckscto` and review results carefully. Make any necessary adjustments to your form.
+  
 > Repeat steps 2 and 3 until you are satisfied with the status of your form. 
 4. Download the form onto the collect app for bench testing/piloting. 
 
@@ -172,35 +174,50 @@ The check summary section of “summary” sheet indicate the results of each ch
 * no issues identified [![#90EE90](https://via.placeholder.com/15/90EE90/000000?text=+)] – This indicates that the specified check was no issues were identified in the XLS form. 
 * check was skipped [![#FFFFE0](https://via.placeholder.com/15/FFFFE0/000000?text=+)] – This indicates that the specified check was skipped because it was not applicable to the XLS form. This only applies to checks 7, 8 and 9.  
 
-### list of checks
-
-|check	|description|
-|---	|---	|
-|1. recommended fields|Display status of recommended/meta-data fields in XLS form|
-|2. field names|Flag issues in field names|
-|3. disabled, read only|Flag fields that are disabled or marked as read only|
-|4. field requirements|Flag fields with various requirement issues|
-|5. constraint|Flag fields with constraint issues|
-|6. other specify|Flag issues with other specify|
-|7. dont know, refuse|Flag field that do not allow for don't know and refuse to answer|
-|8. group names|Flag groups with mismatch in group names at begin & end|
-|9. repeat fields|Flag illegal use of repeat fields|
-|10. choices|Flag duplicates or missing values/labels in choices|
-
-
-
 </details>
 <details>
 <summary>Check 1. recommend fields</summary>
-Checks SurveyCTO XLS form for IPA recommended fields and shows the results in the “1. recommended fields” sheet. This sheet includes “required” and “recommended” sections. 
+<br />
+Checks SurveyCTO XLS form for IPA recommended fields and shows the results in the “1. recommended fields” sheet. This sheet is divided into “required” and “recommended” sections. <br /> <br />
 
-<div align="center" name="chk1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/check 1.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div>
+<div align="center" name="chk1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/check%201.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div> <br /> 
 
+The [starttime](https://docs.surveycto.com/02-designing-forms/01-core-concepts/03q.field-types-start.html), [endtime](https://docs.surveycto.com/02-designing-forms/01-core-concepts/03r.field-types-end.html) & [duration](https://docs.surveycto.com/02-designing-forms/01-core-concepts/09.expressions.html) fields are required for the IPA DMS and should be included in each XLS form. These fields are automatically included in the SurveyCTO XLS templates. <br /> 
+
+Fields in the recommended section are not required but can be useful for data quality checks. Note the comments, text audits, audio audits, and sensor stream data may severely affect data download times. 
 
 </details>
 
 <details>
 <summary>Check 2. field names</summary>
+
+<br /> 
+Field names are expected to be short, unique, and without any spaces or punctuation. The SurveyCTO server debug tool already checks for spaces and punctuations in the field names; however, ipacheckscto complements this by also checking for “.” & “-” which are ignored by the server. These invalid fieldnames may not cause any problems in the data workflow; however, these field names will be changed in the imported Stata dataset since they are not valid variable names <br /> 
+
+<div align="center" name="chk2_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/long_varname-xls.JPG?raw=true" height=150 width=800 style="background-color:transparent" ></div> <br /> 
+
+Long variables names in your SurveyCTO form may also cause some problems in the data workflow due to Stata variable name restrictions. Stata will truncate any long variable name to 32 characters, and this could lead to an error if the form if the first 32 characters of the multiple fields are the same. For instance: <br /> 
+
+<div align="center" name="chk2_i2" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/xls_long_varname.JPG?raw=true" height=80 width=800 style="background-color:transparent" ></div> <br /> 
+
+In this specific scenario, the field _“e01_household_purchase_1_month_chicken”_ is imported as the variable _“e01_household_purchase_1_month_c”_ while the field _“e01_household_purchase_1_month_corned_beef”_ is imported as variable _“v30”_.  This is because the first 32 characters of _“e01_household_purchase_1_month_corned_beef”_ is _“e01_household_purchase_1_month_c”_ which already exist in the dataset. <br />  
+
+<div align="center" name="chk2_i3" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ch2_error_var_window.JPG?raw=true" height=360 width=600 style="background-color:transparent" ></div> <br /> 
+
+In the Stata import do-file generated by SurveyCTO, the variable names for both fields is exactly the same although the second variable was renamed. This will lead to the error message shown below <br /> 
+
+<div align="center" name="chk2_i4" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ch2_error_stata_doedit.JPG?raw=true" height=150 width=800 style="background-color:transparent" ></div> <br /> 
+
+
+<div align="center" name="chk2_i5" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ch2_error_stata_window.JPG?raw=true" height=150 width=800 style="background-color:transparent" ></div> <br /> 
+
+`ipacheckscto` flags the field for review if the field name is greater than 22 characters. 
+
+> NB. that 22 characters is an arbitrary number. 
+
+While naming your fields, it is important to allow for expansion of field name during data quality checks, data cleaning and analysis. Capping the length of the field name at 22 allows for 10 characters to be added to the varname when necessary. 
+
+
 </details>
 
 <details>
