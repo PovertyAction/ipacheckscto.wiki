@@ -222,26 +222,68 @@ While naming your fields, it is important to allow for expansion of field name d
 
 <details>
 <summary>Check 3. disabled, read only</summary>
+
+Although it is perfectly valid to mark as a field as disabled or readonly, sometimes programmers mistakenly mark a field as disabled or readonly. This checklist all disabled and readonly fields so the programmer can review them to ensure that they are disabled or readonly on purpose. <br />
+
+<div align="center" name="chk3_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ck3%20-%20output.JPG?raw=true" height=200 width=800 style="background-color:transparent" ></div> <br /> 
+
 </details>
 
 <details>
 <summary>Check 4. field requirements</summary>
+
+<br />
+ipacheckscto flags issues with field requirement and export issues to the “4. requirements” sheet. Reviewing this output will help identify and ensure that fields that need to be required are correctly required while fields that do not need to be required are not required or are purposely marked as required. The following issues are flagged for review:
+
+1. integer, text, date, datetime, time, select_one or select_multiple field is not required
+2. note field is required
+3. field is readonly and required
+4. select_one or select_multiple field is required and has the [appearance type “label”](https://docs.surveycto.com/02-designing-forms/04-sample-forms/05.field-lists.html)
+5. Visible geopoint field is required: Required geopoint fields can prevent the user from finalizing the form if they are unable to record a value for the field. <br />
+
+<div align="center" name="chk4_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/requirements.JPG?raw=true" height=300 width=1000 style="background-color:transparent" ></div> <br /> 
+
 </details>
 
 <details>
 <summary>Check 5. constraint</summary>
+
+<br />
+ipacheckscto flags issues with constraint issues and export issues to the “5. constraints” sheet. This sheet will contain a list of fields with at least one of the following violations. 
+
+1. integer or decimal field and missing constraint
+2. text fields with appearance type “numbers” or “numbers_phone” and missing constraint
+3. has constraint but is missing constraint message 
+
+<div align="center" name="chk5_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/constraint.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div> <br /> 
+
+
 </details>
 
 <details>
 <summary>Check 6. other specify</summary>
+
+<br />
+The other specify check flags issues with other specify in the XLS form and exports results to the sheet “6. other specify”. This will contain a list of fields with at least one of the following violations. 
+
+1. **or_other syntax:** SurveyCTO allows the use of or_other with select_one and select_multiple variables. For instance, select_one gender or_other will automatically create a “other specify” field if the order option is selected. However, the parent field will be stored as a string variable instead of numeric and will cause the import do-file to crush. 
+2. **Child fields are specified:** Checks that child field is specified if the choice_list for the parent variable includes an “other (specify)” option
+3. **Child field is placed after parent field:** Check that the child field is ordered after the parent field. If the child is placed after the parent, the child field will be skipped until the user attempts to finalize the form.
+
+> If the option `other()` is not used, then only the or_other syntax will be checked. 
+
 </details>
 
 <details>
 <summary>Check 7. dont know, refuse</summary>
+<br />
+The don’t know & refuse check flags field that does not allow for don’t know and refuses to answer responses. It is a recommended practice to include don’t know and refuse to answer responses in all fields that collect respondent responses. This will allow enumerators to be to correctly record responses when the respondent is not willing to answer. This check, therefore, flags all fields that do not allow for don’t know and refuse options. 
+
 </details>
 
 <details>
 <summary>Check 8. group names</summary>
+
 </details>
 
 <details>
