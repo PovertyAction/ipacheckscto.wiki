@@ -32,27 +32,33 @@ net install ipacheckscto, all replace from("https://raw.githubusercontent.com/Po
 
 ```help ipacheckscto```
 
-<div align="center" name="syntax" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/syntax.jpg" height=400 style="background-color:transparent" ></div>
+<div align="center" name="syntax" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/syntax.jpg" height=300 width=800 style="background-color:transparent" ></div>
 
 ##### using options
 ***
 
-**`outfile(filename)`** Specifies the output path and filename for exporting results into excel. The filename must include the extension .xls or .xlsx. 
+**`outfile(filename)`** Specifies the output path and filename for exporting results into excel. The filename must include the extension .xls or .xlsx.
 
 > If `outfile()` is not specified, results will be displayed in the Stata result window only.
+
+<br />  
 
 **`other(integer)`** Specifies the integer value for `other specify` option. If this option is specified, ipacheckscto will flag select_one/select_multiple fields which 
 * use `other specify` option in their choice list but are missing a child `other specify` field;
 * have a child `other specify` field but appears after the child `other specify` field;
 * use the or_other syntax. for instance `select_one fruits or_other`
- 
+
 > If `other()` option is not specified, `ipacheckscto` will only check for `or_other` syntax.
+
+<br />
 
 **`dontknow(integer)`** Specifies the integer value for `don't know` option. If specified, `ipacheckscto` will flag; 
 * select_one/select_multiple fields which use choices list that does not include a `don't know` option;
 * integer/decimal/text fields that do not accept don't know values
 
 > If `dontknow()` option is not specified, `ipacheckscto` will skip the don't know entirely.
+
+<br />
 
 **`refuse(integer)`** Specifies the integer value for `refuses to answer` option. If specified, `ipacheckscto` will flag; 
 
@@ -191,4 +197,40 @@ Checks SurveyCTO XLS form for IPA recommended fields and shows the results in th
 <div align="center" name="chk1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/check 1.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div>
 
 
+</details>
+
+<details>
+<summary>Check 2. field names</summary>
+</details>
+
+<details>
+<summary>Check 3. disabled, read only</summary>
+</details>
+
+<details>
+<summary>Check 4. field requirements</summary>
+</details>
+
+<details>
+<summary>Check 5. constraint</summary>
+</details>
+
+<details>
+<summary>Check 6. other specify</summary>
+</details>
+
+<details>
+<summary>Check 7. dont know, refuse</summary>
+</details>
+
+<details>
+<summary>Check 8. group names</summary>
+</details>
+
+<details>
+<summary>Check 9. repeat fields</summary>
+</details>
+
+<details>
+<summary>Check 10. choices</summary>
 </details>
