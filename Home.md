@@ -283,17 +283,20 @@ The don’t know & refuse check flags field that does not allow for don’t know
 
 <details>
 <summary>Check 8. group names</summary>
-<br />
+
 `ipacheckscto` checks that the names for a begin & end group pair for each group is the same. SurveyCTO does not require that these names the same and does not even require a name to be defined for the end group/repeat. However, as a best practice, it is important to keep the names the same for the begin & end groups so that it is easy the identify where groups begin and where they end. 
 
 </details>
 
 <details>
 <summary>Check 9. repeat fields</summary>
-</details>
+<br />
 `ipacheckscto` verifies that repeat fields are used outside the repeat group. In SurveyCTO, each repeat field can be referenced just like other fields within the same repeat group. When this is done, SurveyCTO assumes that the reference is to the value in the current instance. However, when it is used outside of its repeat group then SurveyCTO is unable to determine the appropriate instance it is referencing. SurveyCTO contains special functions which can be used with repeat fields outside of their repeat group to appropriately index the value from the correct instance. Since the SurveyCTO server and debug tools do not check for this issue, however, when a repeat field is illegally used outside its primary repeat group is causes an error on the collect app or interface.
+</details>
+
 <details>
 <summary>Check 10. choices</summary>
+<br />
 `ipacheckscto` checks for various errors in the choices sheet of the XLS form. This include:
 * duplicates in value column for the same choice group
 * duplicates in label column for the same choices group
