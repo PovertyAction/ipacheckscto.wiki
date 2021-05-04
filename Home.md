@@ -1,15 +1,17 @@
-<div align="center" name="logo" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/IPA-Africa-CMYK.png" height="150" style="background-color:transparent" ></div>
+[<div align="center" name="logo" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/IPA-Africa-CMYK.png" height="150" style="background-color:transparent" ></div>](https://www.poverty-action.org/)
 
 # Overview
 
-`ipacheckscto` is a Stata Module designed to check your SurveyCTO XLS form for common programming errors and best practices and outputs a list of issues and recommendations on the Stata result window with an option to export to an excel file. The SurveyCTO server and the desktop application already have built-in form validation tools that check XLS forms for syntax errors in forms. `ipacheckscto` compliments these tools by running additional test for the following:
+[SurveyCTO](https://www.surveycto.com/) is an easy and flexible platform for building electronic surveys especially for offline data collection. SurveyCTO provides and easy to program interface through the online form builder and the use of an XLS form, it is common for programmers to make simple mistakes or ommitions that may lead to problem in the data workflow process. 
+
+The SurveyCTO server and desktop applications contain form validation tools that validate XLS forms and reject forms that do not meet the syntax requirements. However, these tools are linient on various other issues and may accept them with or without warnings. `ipacheckscto` is therefore created  to compliment the checks of the already existing SurveyCTO form validation tools by running checks for the following: 
 
 * common programming errors
-* IPA recommended practices 
+* common programming practices that are known to cause problems in the data workflow 
 
-`ipacheckscto` should therefore be used only after the form validating the XLS form through the server or the desktop application. 
+`ipacheckscto` is deigned to complement SurveyCTO's validation tools and should therefore be used only after the form validating the XLS form through the server or the desktop application. 
 
-> NB: Not all issues flagged by `ipacheckscto` will require correction. Review the output carefully and decide if you need to make any changes to your form. 
+> NB: Not all issues flagged by `ipacheckscto` will require correction. Review the output carefully and decide if you need to make any changes to your form. For instance, although `ipacheckscto` will flag a required note as an issue, a required note is also often used as a soft constraint check.  
 
 
 # Software Requirements
@@ -192,11 +194,11 @@ Fields in the recommended section are not required but can be useful for data qu
 <summary>Check 2. field names</summary>
 
 <br /> 
-Field names are expected to be short, unique, and without any spaces or punctuation. The SurveyCTO server debug tool already checks for spaces and punctuations in the field names; however, ipacheckscto complements this by also checking for “.” & “-” which are ignored by the server. These invalid fieldnames may not cause any problems in the data workflow; however, these field names will be changed in the imported Stata dataset since they are not valid variable names <br /> 
+Field names are expected to be short, unique, and without any spaces or punctuation. The SurveyCTO server debug tool already checks for spaces and punctuations in the field names; however, ipacheckscto complements this by also checking for “.” & “-”. Although fields that have invalid names may not necessarily cause any problems in the data workflow, they however may lead to problems when the data is imported into Stata. For instance, Stata will automatically substitute "." & "-" for "_". <br /> 
 
 <div align="center" name="chk2_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/long_varname-xls.JPG?raw=true" height=150 width=800 style="background-color:transparent" ></div> <br /> 
 
-Long variables names in your SurveyCTO form may also cause some problems in the data workflow due to Stata variable name restrictions. Stata will truncate any long variable name to 32 characters, and this could lead to an error if the form if the first 32 characters of the multiple fields are the same. For instance: <br /> 
+Long field names in the SurveyCTO form may cause some problems in the data workflow due to Stata variable name restrictions. Stata will truncate any long variable name to 32 characters, and this could lead to an error if the first 32 characters of the multiple fields are the same. For instance: <br /> 
 
 <div align="center" name="chk2_i2" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/xls_long_varname.JPG?raw=true" height=80 width=800 style="background-color:transparent" ></div> <br /> 
 
@@ -204,16 +206,16 @@ In this specific scenario, the field _“e01_household_purchase_1_month_chicken�
 
 <div align="center" name="chk2_i3" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ch2_error_var_window.JPG?raw=true" height=360 width=600 style="background-color:transparent" ></div> <br /> 
 
-In the Stata import do-file generated by SurveyCTO, the variable names for both fields is exactly the same although the second variable was renamed. This will lead to the error message shown below <br /> 
+However, in the Stata import do-file generated by SurveyCTO, the variable names for both fields is exactly the same although the second variable was renamed. This will lead to the error message shown below <br /> 
 
 <div align="center" name="chk2_i4" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ch2_error_stata_doedit.JPG?raw=true" height=150 width=800 style="background-color:transparent" ></div> <br /> 
 
 
 <div align="center" name="chk2_i5" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ch2_error_stata_window.JPG?raw=true" height=150 width=800 style="background-color:transparent" ></div> <br /> 
 
-`ipacheckscto` flags the field for review if the field name is greater than 22 characters. 
+`ipacheckscto` flags for review if the field name is greater than 22 characters. 
 
-> NB. 22 characters is an arbitrary number. 
+> NB. 22 characters is an arbitrary number.  
 
 While naming your fields, it is important to allow for expansion of field name during data quality checks, data cleaning and analysis. Capping the length of the field name at 22 allows for 10 characters to be added to the varname when necessary. 
 
@@ -223,7 +225,9 @@ While naming your fields, it is important to allow for expansion of field name d
 <details>
 <summary>Check 3. disabled, read only</summary>
 
-Although it is perfectly valid to mark as a field as disabled or readonly, sometimes programmers mistakenly mark a field as disabled or readonly. This checklist all disabled and readonly fields so the programmer can review them to ensure that they are disabled or readonly on purpose. <br />
+The disablaed & readonly column allows users to mark fields as diabled & readonly respectively when needed. Although the readonly column is seldomly used, the disabled column is mostly to disable fields that are no longer needed. However, since the disabled column is just before the required column, it is often common for programmers to mistakenly disable a field when they intended to require it. 
+ 
+`ipacheckscto` therefore shows a list of all fields that are disabled or readonly so the programmer can review and ensure that these fields are disabled or readonly on purpose. <br />
 
 <div align="center" name="chk3_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/ck3%20-%20output.JPG?raw=true" height=200 width=800 style="background-color:transparent" ></div> <br /> 
 
@@ -231,15 +235,17 @@ Although it is perfectly valid to mark as a field as disabled or readonly, somet
 
 <details>
 <summary>Check 4. field requirements</summary>
-
 <br />
-ipacheckscto flags issues with field requirement and export issues to the “4. requirements” sheet. Reviewing this output will help identify and ensure that fields that need to be required are correctly required while fields that do not need to be required are not required or are purposely marked as required. The following issues are flagged for review:
+
+The required column allows programmers to require individual fields so as to ensure that enumerators do not ignore or forget to fill out responses for relevant questions. However, it is common for programmers make some errors regarding field requirements and these may include:
 
 1. integer, text, date, datetime, time, select_one or select_multiple field is not required
 2. note field is required
 3. field is readonly and required
 4. select_one or select_multiple field is required and has the [appearance type “label”](https://docs.surveycto.com/02-designing-forms/04-sample-forms/05.field-lists.html)
 5. Visible geopoint field is required: Required geopoint fields can prevent the user from finalizing the form if they are unable to record a value for the field. <br />
+
+`ipacheckscto` flags issues with field requirement and export issues to the “4. requirements” sheet. Reviewing this output will help identify and ensure that fields that need to be required are correctly required while fields that should not be required are either not required or are required on purpose.
 
 <div align="center" name="chk4_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/requirements.JPG?raw=true" height=300 width=1000 style="background-color:transparent" ></div> <br /> 
 
@@ -249,11 +255,14 @@ ipacheckscto flags issues with field requirement and export issues to the “4. 
 <summary>Check 5. constraint</summary>
 
 <br />
-ipacheckscto flags issues with constraint issues and export issues to the “5. constraints” sheet. This sheet will contain a list of fields with at least one of the following violations. 
 
-1. integer or decimal field and missing constraint
-2. text fields with appearance type “numbers” or “numbers_phone” and missing constraint
-3. has constraint but is missing constraint message 
+The constraint colum in the XLS form is used to constrain the values that can be entered for each field. Constraints are very important for data quality because it prevents the enumerators from entering invalid responses to fields. To ensure good data quality, it is important to carefully include the  appropriate constraints and constraint messages into the SurveyCTO form.  
+
+`ipacheckscto` flags issues with constraint and exports these issues to the “5. constraints” sheet. This sheet will contain a list of fields with at least one of the following violations. 
+
+1. integer or decimal field with missing constraint
+2. text fields with appearance type “numbers” or “numbers_phone” and with missing constraint
+3. fields that  are constrained but are missing a constraint message 
 
 <div align="center" name="chk5_i1" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/constraint.JPG?raw=true" height=300 width=800 style="background-color:transparent" ></div> <br /> 
 
@@ -262,41 +271,58 @@ ipacheckscto flags issues with constraint issues and export issues to the “5. 
 
 <details>
 <summary>Check 6. other specify</summary>
-
 <br />
-The other specify check flags issues with other specify in the XLS form and exports results to the sheet “6. other specify”. This will contain a list of fields with at least one of the following violations. 
+"Close ended" questions are a common question type for quantitative surveys. Although programmers may carefully consider a choices and list out most of the expected responses, it is often common to include an option for enumerators to enter valid responses which are not already included in the pre-coded choice list. This is generally included in SurveyCTO by defining one of the choices is in the choice list as "Other Specify" which will trigger a text field to collect the other specify response. 
 
-1. **or_other syntax:** SurveyCTO allows the use of or_other with select_one and select_multiple variables. For instance, select_one gender or_other will automatically create a “other specify” field if the order option is selected. However, the parent field will be stored as a string variable instead of numeric and will cause the import do-file to crush. 
-2. **Child fields are specified:** Checks that child field is specified if the choice_list for the parent variable includes an “other (specify)” option
-3. **Child field is placed after parent field:** Check that the child field is ordered after the parent field. If the child is placed after the parent, the child field will be skipped until the user attempts to finalize the form.
+`ipacheckscto` checks the XLS form for issues with other specify in the exports results to the sheet “6. other specify”. This will include fields with at least one of the following violations. 
+
+1. **or_other syntax:** SurveyCTO technically still allows the use of or_other with select_one and select_multiple variables. For instance, select_one gender or_other will automatically create a “other specify” field if the order option is selected. However, the parent field will be stored as a string variable instead of numeric and will cause the import do-file to crush. 
+2. **Child field is not specified:** Programmers may sometimes forget to include a field that will triggered when other specify option is selected. `ipacheckscto` checks that child field is specified if the choice_list for the parent variable includes an “other (specify)” option
+3. **Child field is placed before the parent field:** While re-arranging fields, programmers may sometimes leave a child field before the parent field and he child field will be skipped until the user attempts to finalize the form. `ipacheckscto` checks that the child field is ordered after the parent field. 
 
 > If the option `other()` is not used, then only the or_other syntax will be checked. 
+> The `other()` check only works effectively if a single value is consistently used to define other specify choice throughout the choice list. 
 
 </details>
 
 <details>
 <summary>Check 7. dont know, refuse</summary>
 <br />
-The don’t know & refuse check flags field that does not allow for don’t know and refuses to answer responses. It is a recommended practice to include don’t know and refuse to answer responses in all fields that collect respondent responses. This will allow enumerators to be to correctly record responses when the respondent is not willing to answer. This check, therefore, flags all fields that do not allow for don’t know and refuse options. 
+During data collections, respondents may agree refuse to answer specific questions or may report that they do not know the answer to these questions. To ensure that enumerators are able to appropriately record the responses when in these scenarios it is important that the programmer allows for _
+don't know_ and _"refuses to answer"_ responses to each field that collect respondents responses. 
+
+`ipacheckscto` flags flags fields that do not allow for _"don’t know"_ and _"refuses to answer"_ responses. This check will only apply to fields that collect respondent responses and these include field types such as integer, decimal & text fields. 
+
+> If the options `dontknow()` and/or `refuse()` are not used, then this check will be skipped. 
+> The `dontknow()` and/or `refuse()` checks only works effectively if a single value is consistently used to define these choices.  
 
 </details>
 
 <details>
 <summary>Check 8. group names</summary>
 
-`ipacheckscto` checks that the names for a begin & end group pair for each group is the same. SurveyCTO does not require that these names the same and does not even require a name to be defined for the end group/repeat. However, as a best practice, it is important to keep the names the same for the begin & end groups so that it is easy the identify where groups begin and where they end. 
+Groups are field types that are to put fields in groups. Groups may be used organize fields, apply relevance or format appearance of a multiple fields. Althoough SurveyCTO allows users to define a group name at the beginning and end of each group, it does not require that these names the same and does not even require a name to be defined for the end group/repeat field type. However, as a best practice, it is important to keep the names the same for the begin & end groups so it is easier to identify where groups begin and where they end. This will come in handy when troubleshooting the XLS form. 
+
+`ipacheckscto` checks that the names for a begin & end group pair for each group is the same and exports the results to the "8. group names" sheet. 
 
 </details>
 
 <details>
 <summary>Check 9. repeat fields</summary>
 <br />
-`ipacheckscto` verifies that repeat fields are used outside the repeat group. In SurveyCTO, each repeat field can be referenced just like other fields within the same repeat group. When this is done, SurveyCTO assumes that the reference is to the value in the current instance. However, when it is used outside of its repeat group then SurveyCTO is unable to determine the appropriate instance it is referencing. SurveyCTO contains special functions which can be used with repeat fields outside of their repeat group to appropriately index the value from the correct instance. Since the SurveyCTO server and debug tools do not check for this issue, however, when a repeat field is illegally used outside its primary repeat group is causes an error on the collect app or interface.
+
+In SurveyCTO, fields defined in repeat groups can be referenced just like other fields when used within the same repeat group. However, when these fields are used outside of their repeat group, then they have to be used with special functions to ensure the SurveyCTO is able to determine the appropriate instance it is referencing. When repeat fields are used illegally outside their repeat groups, it causes the forms form to crush and shows an an error message on the collect app.
+ 
+
+`ipacheckscto` verifies that repeat fields that are used outside their repeat group are used with the correct functions. These includes checking all repeat fields used in the survey, choices or setting sheets. `ipacheckscto` also checks this across multiple columns including all label, filter, constraint, relevenace and media columns.   
 </details>
 
 <details>
 <summary>Check 10. choices</summary>
 <br />
+
+In SurveyCTO, all choices for select_one and select_multiple type fields are defined in the choices sheet of the XLS form. When an XLS form is uploaded, SurveyCTO checks that the value column for each defined row is completed and at least 1 of the label columns is defined as well. However, SurveyCTO is linient of a lot of other issues including some issues that will affect the quality of your data.  
+
 `ipacheckscto` checks for various errors in the choices sheet of the XLS form. This include:
 * duplicates in value column for the same choice group
 * duplicates in label column for the same choices group
