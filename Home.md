@@ -34,7 +34,10 @@ net install ipacheckscto, all replace from("https://raw.githubusercontent.com/Po
 
 ```help ipacheckscto```
 
-<div align="center" name="syntax" style="position:absolute;top:0;right:0;margin:20px 20px 0 0"><img src="https://github.com/PovertyAction/ipacheckscto/blob/master/images/syntax.jpg" height=300 width=800 style="background-color:transparent" ></div>
+<a name="syntax"></a><b><u>Syntax</u></b>
+<p>
+    <b>ipacheckscto</b> <b>using</b> <i>filename</i> [<b>,</b> <i>options</i> ]
+<p>
 
 ##### using options
 ***
